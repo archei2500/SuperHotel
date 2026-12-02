@@ -82,55 +82,61 @@ public class ClientList {
 	private List<Integer> array2;
 	
 	public void create(JPanel clientList) {
-		// Создание кнопок и прикрепление иконок
+		// РЎРѕР·РґР°РЅРёРµ РєРЅРѕРїРѕРє Рё РїСЂРёРєСЂРµРїР»РµРЅРёРµ РёРєРѕРЅРѕРє
 		open_clients = new JButton(new ImageIcon("./img/folder_red_open.png"));
 		add_client = new JButton(new ImageIcon("./img/plus_orange.png"));
 		edit_client = new JButton(new ImageIcon("./img/edit_icon.png"));
 		delete_client = new JButton(new ImageIcon("./img/trash.png"));
-		// Настройка подсказок для кнопок
-		open_clients.setToolTipText("Обновить список клиентов");
-		add_client.setToolTipText("Новый клиент");
-		edit_client.setToolTipText("Отредактировать данные клиента");
-		delete_client.setToolTipText("Удалить данные клиента");
-		// Добавление кнопок на панель инструментов
-		toolBarClients = new JToolBar("Панель инструментов");
+		// РќР°СЃС‚СЂРѕР№РєР° РїРѕРґСЃРєР°Р·РѕРє РґР»СЏ РєРЅРѕРїРѕРє
+		openClients.setToolTipText("РћР±РЅРѕРІРёС‚СЊ СЃРїРёСЃРѕРє РєР»РёРµРЅС‚РѕРІ");
+		addClient.setToolTipText("РќРѕРІС‹Р№ РєР»РёРµРЅС‚");
+		editClient.setToolTipText("РћС‚СЂРµРґР°РєС‚РёСЂРѕРІР°С‚СЊ РґР°РЅРЅС‹Рµ РєР»РёРµРЅС‚Р°");
+		deleteClient.setToolTipText("РЈРґР°Р»РёС‚СЊ РґР°РЅРЅС‹Рµ РєР»РёРµРЅС‚Р°");
+		// Р”РѕР±Р°РІР»РµРЅРёРµ РєРЅРѕРїРѕРє РЅР° РїР°РЅРµР»СЊ РёРЅСЃС‚СЂСѓРјРµРЅС‚РѕРІ
+		toolBarClients = new JToolBar("РџР°РЅРµР»СЊ РёРЅСЃС‚СЂСѓРјРµРЅС‚РѕРІ");
 		toolBarClients.add(open_clients);
 		toolBarClients.add(add_client);
 		toolBarClients.add(edit_client);
 		toolBarClients.add(delete_client);
-		// Размещение панели инструментов
+		// Р Р°Р·РјРµС‰РµРЅРёРµ РїР°РЅРµР»Рё РёРЅСЃС‚СЂСѓРјРµРЅС‚РѕРІ
 		clientList.setLayout(new BorderLayout());
 		clientList.add(toolBarClients, BorderLayout.NORTH);
-		// Создание таблицы с данными
-		String [] columns2 = {"Имя", "Фамилия", "Возраст", "Номера", "Дата заселения", "Срок проживания"};
-		String [][] data2 = {{"-", "-", "-", "-", "-", "-"}};
+		
+		// РЎРѕР·РґР°РЅРёРµ С‚Р°Р±Р»РёС†С‹ СЃ РґР°РЅРЅС‹РјРё
+		String[] columns2 = {"РРјСЏ", "Р¤Р°РјРёР»РёСЏ", "Р’РѕР·СЂР°СЃС‚", "РќРѕРјРµСЂР°", "Р”Р°С‚Р° Р·Р°СЃРµР»РµРЅРёСЏ", "РЎСЂРѕРє РїСЂРѕР¶РёРІР°РЅРёСЏ"};
+		String[][] data2 = {{"-", "-", "-", "-", "-", "-"}};
 		model2 = new DefaultTableModel(data2, columns2);
 		clients_table = new JTable(model2);
 		clients_table.setAutoCreateRowSorter(true);
 		scroll2 = new JScrollPane(clients_table);
-		// Размещение таблицы с данными
+		
+		// Р Р°Р·РјРµС‰РµРЅРёРµ С‚Р°Р±Р»РёС†С‹ СЃ РґР°РЅРЅС‹РјРё
 		clientList.add(scroll2, BorderLayout.CENTER);
-		// Подготовка компонентов поиска
+		
+		// РџРѕРґРіРѕС‚РѕРІРєР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ РїРѕРёСЃРєР°
 		String[] days = new String[32];
-		days[0] = "день";
+		days[0] = "РґРµРЅСЊ";
 		for (int i = 1; i < days.length; i++) {
-		     days[i] = Integer.toString(i); 
+		    days[i] = Integer.toString(i);
 		}
 		day = new JComboBox<String>(days);
+		
 		String[] months = new String[13];
-		months[0] = "месяц";
+		months[0] = "РјРµСЃСЏС†";
 		for (int i = 1; i < months.length; i++) {
-		     months[i] = Integer.toString(i); 
+		    months[i] = Integer.toString(i);
 		}
 		month = new JComboBox<String>(months);
-		year = new JComboBox<String>(new String[] {"год", "2018", "2019", "2020", "2021", "2022"});
-		enter_name = new JTextField("Введите имя");
-		enter_surname = new JTextField("Введите фамилию");
-		enter_number = new JTextField("Номер");
-		filter2 = new JButton("Поиск");
-		// Добавление компонентов на панель
+		
+		year = new JComboBox<String>(new String[] {"РіРѕРґ", "2018", "2019", "2020", "2021", "2022"});
+		enter_name = new JTextField("Р’РІРµРґРёС‚Рµ РёРјСЏ");
+		enter_surname = new JTextField("Р’РІРµРґРёС‚Рµ С„Р°РјРёР»РёСЋ");
+		enter_number = new JTextField("РќРѕРјРµСЂ");
+		filter2 = new JButton("РџРѕРёСЃРє");
+		
+		// Р”РѕР±Р°РІР»РµРЅРёРµ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ РЅР° РїР°РЅРµР»СЊ
 		JPanel filterPanel2 = new JPanel();
-		label1 = new JLabel("Поиск по дате заселения: ");
+		label1 = new JLabel("РџРѕРёСЃРє РїРѕ РґР°С‚Рµ Р·Р°СЃРµР»РµРЅРёСЏ: ");
 		filterPanel2.add(label1);
 		filterPanel2.add(day);
 		filterPanel2.add(month);
@@ -139,7 +145,8 @@ public class ClientList {
 		filterPanel2.add(enter_surname);
 		filterPanel2.add(enter_number);
 		filterPanel2.add(filter2);
-		// Размещение панели поиска внизу окна
+		
+		// Р Р°Р·РјРµС‰РµРЅРёРµ РїР°РЅРµР»Рё РїРѕРёСЃРєР° РІРЅРёР·Сѓ РѕРєРЅР°
 		clientList.add(filterPanel2, BorderLayout.SOUTH);
 		
 		open_clients.addActionListener (new ActionListener() {
@@ -148,13 +155,13 @@ public class ClientList {
 				List<Client> clients = q.getResultList();
 				int rows = model2.getRowCount();
 				for (int i = 0; i < rows; i++) {
-					model2.removeRow(0); // Очистка таблицы
+					model2.removeRow(0); // РћС‡РёСЃС‚РєР° С‚Р°Р±Р»РёС†С‹
 				}
 				for (Client entity : clients) {
 					String name_cell = entity.getName();
 					String lastname_cell = entity.getLastName();
 					String age_cell = Integer.toString(entity.getAge());
-					//создание строки из номеров данного клиента
+					// РЎРѕР·РґР°РЅРёРµ СЃС‚СЂРѕРєРё РёР· РЅРѕРјРµСЂРѕРІ РґР°РЅРЅРѕРіРѕ РєР»РёРµРЅС‚Р°
 					List<RoomClient> room_numbers = entity.getRoomNumbers();
 					String roomnums = new String();
 					StringBuilder builder = new StringBuilder();
@@ -167,7 +174,7 @@ public class ClientList {
 					String year = Integer.toString(entity.getYear());
 					String date = day + "." + month + "." + year;
 					String length_of_stay = Integer.toString(entity.getLOS());
-					// Запись данных в таблицу
+					// Р—Р°РїРёСЃСЊ РґР°РЅРЅС‹С… РІ С‚Р°Р±Р»РёС†Сѓ
 					model2.addRow(new String[]{name_cell, lastname_cell, age_cell, roomnums, date, length_of_stay});
 				}
 			}
@@ -195,20 +202,20 @@ public class ClientList {
 				String name_search = enter_name.getText();
 				String lname_search = enter_surname.getText();
 				String room_search = enter_number.getText();
-				if (!((cb1.equals("день")) && (cb2.equals("месяц")) && (cb3.equals("год")) 
-						&& (name_search.contains("Введите имя") || name_search.length() == 0) &&
-						(lname_search.contains("Введите фамилию") || lname_search.length() == 0) &&
-						(room_search.contains("Номер") || room_search.length() == 0))) {
+				if (!((cb1.equals("РґРµРЅСЊ")) && (cb2.equals("РјРµСЃСЏС†")) && (cb3.equals("РіРѕРґ")) 
+						&& (name_search.contains("Р’РІРµРґРёС‚Рµ РёРјСЏ") || name_search.length() == 0) &&
+						(lname_search.contains("Р’РІРµРґРёС‚Рµ С„Р°РјРёР»РёСЋ") || lname_search.length() == 0) &&
+						(room_search.contains("РќРѕРјРµСЂ") || room_search.length() == 0))) {
 					boolean can_search = false;
 					TypedQuery<Client> q = DataBase.em.createQuery("select t from Client t", Client.class);
 					List<Client> clients = q.getResultList();
-					if (!((cb1.equals("день")) && (cb2.equals("месяц")) && (cb3.equals("год")))) {
-						if (!((cb1.equals("день")) || (cb2.equals("месяц")) || (cb3.equals("год")))) { //если ввели полную дату
+					if (!((cb1.equals("РґРµРЅСЊ")) && (cb2.equals("РјРµСЃСЏС†")) && (cb3.equals("РіРѕРґ")))) {
+						if (!((cb1.equals("РґРµРЅСЊ")) || (cb2.equals("РјРµСЃСЏС†")) || (cb3.equals("РіРѕРґ")))) { //РµСЃР»Рё РІРІРµР»Рё РїРѕР»РЅСѓСЋ РґР°С‚Сѓ
 							int day1 = Integer.parseInt(cb1);
 							int month1 = Integer.parseInt(cb2);
 							int year1 = Integer.parseInt(cb3);
 							boolean right_date = checkDate(day1, month1, year1);
-							if (right_date) { //если такая дата может существовать
+							if (right_date) { //РµСЃР»Рё С‚Р°РєР°СЏ РґР°С‚Р° РјРѕР¶РµС‚ СЃСѓС‰РµСЃС‚РІРѕРІР°С‚СЊ
 								Iterator<Client> clientIterator = clients.iterator();
 								while (clientIterator.hasNext()) {
 									Client nextClient = clientIterator.next();
@@ -220,7 +227,7 @@ public class ClientList {
 								can_search = true;
 							}
 						}
-						else if (!((cb2.equals("месяц")) || (cb3.equals("год")))) { //если ввели год и месяц
+						else if (!((cb2.equals("РјРµСЃСЏС†")) || (cb3.equals("РіРѕРґ")))) { //РµСЃР»Рё РІРІРµР»Рё РіРѕРґ Рё РјРµСЃСЏС†
 							int month1 = Integer.parseInt(cb2);
 							int year1 = Integer.parseInt(cb3);
 							Iterator<Client> clientIterator = clients.iterator();
@@ -232,7 +239,7 @@ public class ClientList {
 							}
 							can_search = true;
 						}
-						else if (!cb3.equals("год")) { //если поиск только по году
+						else if (!cb3.equals("РіРѕРґ")) { //РµСЃР»Рё РїРѕРёСЃРє С‚РѕР»СЊРєРѕ РїРѕ РіРѕРґСѓ
 							int year1 = Integer.parseInt(cb3);
 							Iterator<Client> clientIterator = clients.iterator();
 							while (clientIterator.hasNext()) {
@@ -244,10 +251,10 @@ public class ClientList {
 							can_search = true;
 						}
 						else {
-							JOptionPane.showMessageDialog(null, "Нет смысла искать по такой дате без уточнения!");
+							JOptionPane.showMessageDialog(null, "РќРµС‚ СЃРјС‹СЃР»Р° РёСЃРєР°С‚СЊ РїРѕ С‚Р°РєРѕР№ РґР°С‚Рµ Р±РµР· СѓС‚РѕС‡РЅРµРЅРёСЏ!");
 						}
 					}
-					if (!(name_search.contains("Введите имя") || name_search.length() == 0)) {
+					if (!(name_search.contains("Р’РІРµРґРёС‚Рµ РёРјСЏ") || name_search.length() == 0)) {
 						boolean bool = isAlpha(name_search);
 						if (bool) {
 							name_search = format(name_search);
@@ -261,10 +268,10 @@ public class ClientList {
 							can_search = true;
 						}
 						else {
-							JOptionPane.showMessageDialog(null, "Человека не могут так звать!");
+							JOptionPane.showMessageDialog(null, "Р§РµР»РѕРІРµРєР° РЅРµ РјРѕРіСѓС‚ С‚Р°Рє Р·РІР°С‚СЊ!");
 						}
 					}
-					if (!(lname_search.contains("Введите фамилию") || lname_search.length() == 0)) {
+					if (!(lname_search.contains("Р’РІРµРґРёС‚Рµ С„Р°РјРёР»РёСЋ") || lname_search.length() == 0)) {
 						boolean bool = isAlpha(lname_search);
 						if (bool) {
 							lname_search = format(lname_search);
@@ -278,10 +285,10 @@ public class ClientList {
 							can_search = true;
 						}
 						else {
-							JOptionPane.showMessageDialog(null, "У человека не может быть такой фамилии!");
+							JOptionPane.showMessageDialog(null, "РЈ С‡РµР»РѕРІРµРєР° РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ С‚Р°РєРѕР№ С„Р°РјРёР»РёРё!");
 						}
 					}
-					if (!(room_search.contains("Номер") || room_search.length() == 0)) {
+					if (!(room_search.contains("РќРѕРјРµСЂ") || room_search.length() == 0)) {
 						int rm_srch = -1;
 						try {
 							rm_srch = checkValue(room_search);
@@ -308,19 +315,19 @@ public class ClientList {
 							can_search = true;
 						}
 						else {
-							JOptionPane.showMessageDialog(null, "Номер не может быть отрицательным!");
+							JOptionPane.showMessageDialog(null, "РќРѕРјРµСЂ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рј!");
 						}
 					}
 					if (can_search) {
 						int rows = model2.getRowCount();
 						for (int i = 0; i < rows; i++) {
-							model2.removeRow(0); // Очистка таблицы
+							model2.removeRow(0); // РћС‡РёСЃС‚РєР° С‚Р°Р±Р»РёС†С‹
 						}
 						for (Client entity : clients) {
 							String name_cell = entity.getName();
 							String lastname_cell = entity.getLastName();
 							String age_cell = Integer.toString(entity.getAge());
-							//создание строки из номеров данного клиента
+							//СЃРѕР·РґР°РЅРёРµ СЃС‚СЂРѕРєРё РёР· РЅРѕРјРµСЂРѕРІ РґР°РЅРЅРѕРіРѕ РєР»РёРµРЅС‚Р°
 							List<RoomClient> room_numbers = entity.getRoomNumbers();
 							String roomnums = new String();
 							StringBuilder builder = new StringBuilder();
@@ -333,34 +340,34 @@ public class ClientList {
 							String year = Integer.toString(entity.getYear());
 							String date = day + "." + month + "." + year;
 							String length_of_stay = Integer.toString(entity.getLOS());
-							// Запись данных в таблицу
+							// Р—Р°РїРёСЃСЊ РґР°РЅРЅС‹С… РІ С‚Р°Р±Р»РёС†Сѓ
 							model2.addRow(new String[]{name_cell, lastname_cell, age_cell, roomnums, date, length_of_stay});
 						}
 						if (model2.getRowCount() == 0) {
-							JOptionPane.showMessageDialog(null, "К сожалению, по вашему запросу не удалось ничего найти :(");
+							JOptionPane.showMessageDialog(null, "Рљ СЃРѕР¶Р°Р»РµРЅРёСЋ, РїРѕ РІР°С€РµРјСѓ Р·Р°РїСЂРѕСЃСѓ РЅРµ СѓРґР°Р»РѕСЃСЊ РЅРёС‡РµРіРѕ РЅР°Р№С‚Рё :(");
 						}
 					}
 				}
 				else {
-					JOptionPane.showMessageDialog(null, "Вы не настроили параметры поиска!");
+					JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РЅР°СЃС‚СЂРѕРёР»Рё РїР°СЂР°РјРµС‚СЂС‹ РїРѕРёСЃРєР°!");
 				}
 			}
 		} );
 	}
 	private void register() {
-		// Создание окна
-		registration = new JFrame("Регистрация клиента");
+		// РЎРѕР·РґР°РЅРёРµ РѕРєРЅР°
+		registration = new JFrame("Р РµРіРёСЃС‚СЂР°С†РёСЏ РєР»РёРµРЅС‚Р°");
 		registration.setSize(700, 300);
 		registration.setLocation(550, 350);
 		registration.setLayout(new GridBagLayout());
-		//Обработка компонентов
-		name_label = new JLabel("Введите имя: ");
-		lname_label = new JLabel("Введите фамилию: ");
-		age_label = new JLabel("Введите возраст: ");
-		rooms_label = new JLabel("Выберите номер. Для этого нажмите на кнопку добавления: ");
-		rooms_label1 = new JLabel("(можно выбрать несколько)");
-		date_label = new JLabel("Выберите дату заселения: ");
-		los_label = new JLabel("Введите срок проживания: ");
+		//РћР±СЂР°Р±РѕС‚РєР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+		name_label = new JLabel("Р’РІРµРґРёС‚Рµ РёРјСЏ: ");
+		lname_label = new JLabel("Р’РІРµРґРёС‚Рµ С„Р°РјРёР»РёСЋ: ");
+		age_label = new JLabel("Р’РІРµРґРёС‚Рµ РІРѕР·СЂР°СЃС‚: ");
+		rooms_label = new JLabel("Р’С‹Р±РµСЂРёС‚Рµ РЅРѕРјРµСЂ. Р”Р»СЏ СЌС‚РѕРіРѕ РЅР°Р¶РјРёС‚Рµ РЅР° РєРЅРѕРїРєСѓ РґРѕР±Р°РІР»РµРЅРёСЏ: ");
+		rooms_label1 = new JLabel("(РјРѕР¶РЅРѕ РІС‹Р±СЂР°С‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ)");
+		date_label = new JLabel("Р’С‹Р±РµСЂРёС‚Рµ РґР°С‚Сѓ Р·Р°СЃРµР»РµРЅРёСЏ: ");
+		los_label = new JLabel("Р’РІРµРґРёС‚Рµ СЃСЂРѕРє РїСЂРѕР¶РёРІР°РЅРёСЏ: ");
 		name_reg = new JTextField();
 		lname_reg = new JTextField();
 		age_reg = new JTextField();
@@ -368,7 +375,7 @@ public class ClientList {
 		TypedQuery<Room> q = DataBase.em.createQuery("select t from Room t", Room.class);
 		List<Room> rooms = q.getResultList();
 		List<String> added_rooms_list = new ArrayList<String>();
-		added_rooms_list.add("Номер");
+		added_rooms_list.add("РќРѕРјРµСЂ");
 		for (Room entity : rooms) {
 			added_rooms_list.add(Integer.toString(entity.getRoomID()));
 		}
@@ -384,9 +391,9 @@ public class ClientList {
 		}
 		month_reg = new JComboBox<String>(months);
 		year_reg = new JComboBox<String>(new String[] {"2018", "2019", "2020", "2021", "2022"});
-		add_room = new JButton("Добавить");
-		registrate = new JButton("Зарегистрировать");
-		//размещение
+		add_room = new JButton("Р”РѕР±Р°РІРёС‚СЊ");
+		registrate = new JButton("Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ");
+		//СЂР°Р·РјРµС‰РµРЅРёРµ
 		registration.add(name_label, new GridBagConstraints(0, 0, 1, 1, 1, 1, GridBagConstraints.NORTH,  
 						GridBagConstraints.HORIZONTAL, new Insets(2, 2, 2, 2), 0, 0));
 		registration.add(name_reg, new GridBagConstraints(1, 0, 2, 1, 1, 1, GridBagConstraints.NORTH,  
@@ -427,12 +434,12 @@ public class ClientList {
 			public void actionPerformed (ActionEvent ev) {
 				String cb = (String)added_rooms.getSelectedItem();
 				int ind = added_rooms.getSelectedIndex();
-				if (!cb.equals("Номер")) {
+				if (!cb.equals("ГЌГ®Г¬ГҐГ°")) {
 					array.add(Integer.parseInt(cb));
 					added_rooms.removeItemAt(ind);
 				}
 				else {
-					JOptionPane.showMessageDialog(null, "Вы не выбрали номер! Сначала выберите.");
+					JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РІС‹Р±СЂР°Р»Рё РЅРѕРјРµСЂ! РЎРЅР°С‡Р°Р»Р° РІС‹Р±РµСЂРёС‚Рµ.");
 				}
 			}
 		} );
@@ -446,7 +453,7 @@ public class ClientList {
 				int day1 = Integer.parseInt((String)day_reg.getSelectedItem());
 				int month1 = Integer.parseInt((String)month_reg.getSelectedItem());
 				int year1 = Integer.parseInt((String)year_reg.getSelectedItem());
-				// проверка даты на правильность
+				// РїСЂРѕРІРµСЂРєР° РґР°С‚С‹ РЅР° РїСЂР°РІРёР»СЊРЅРѕСЃС‚СЊ
 				boolean right_date = checkDate(day1, month1, year1);
 				if (right_date) {
 					String str2 = los_reg.getText();
@@ -473,13 +480,13 @@ public class ClientList {
 								if (bool3) {
 									cl.setLOS(val4);
 									if (!array.isEmpty()) {
-										int length = array.size(); //узнаём количество выбранных номеров
+										int length = array.size(); //СѓР·РЅР°С‘Рј РєРѕР»РёС‡РµСЃС‚РІРѕ РІС‹Р±СЂР°РЅРЅС‹С… РЅРѕРјРµСЂРѕРІ
 										TypedQuery<Client> q = DataBase.em.createQuery("select t from Client t", Client.class);
 										List<Client> clients = q.getResultList();
-										if (!clients.isEmpty()) { //если в базе уже есть клиенты
+										if (!clients.isEmpty()) { //РµСЃР»Рё РІ Р±Р°Р·Рµ СѓР¶Рµ РµСЃС‚СЊ РєР»РёРµРЅС‚С‹
 											boolean inters = false;
 											Iterator<Integer> listIterator = array.iterator();
-											while (listIterator.hasNext()) { //цикл по выбранным комнатам
+											while (listIterator.hasNext()) { //С†РёРєР» РїРѕ РІС‹Р±СЂР°РЅРЅС‹Рј РєРѕРјРЅР°С‚Р°Рј
 												Integer nextRoom = listIterator.next();
 												int interscounter = 0;
 												for (Client entity : clients) {
@@ -496,9 +503,9 @@ public class ClientList {
 												Room rm = DataBase.em.find(Room.class, nextRoom);
 												if (interscounter > 0) {
 													if (rm.getType().getCapacity() > interscounter) {
-														Object[] options = {"Да","Нет, отказываюсь"};
+														Object[] options = {"Р”Р°","РќРµС‚, РѕС‚РєР°Р·С‹РІР°СЋСЃСЊ"};
 														int n = JOptionPane.showOptionDialog(null, 
-														"В этом номере уже кто-то живёт/жил в то время. Вы уверены?", 
+														"Р’ СЌС‚РѕРј РЅРѕРјРµСЂРµ СѓР¶Рµ РєС‚Рѕ-С‚Рѕ Р¶РёРІС‘С‚/Р¶РёР» РІ С‚Рѕ РІСЂРµРјСЏ. Р’С‹ СѓРІРµСЂРµРЅС‹?", 
 														"confirmation", 
 														JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[1]);
 														if (n == 0) {
@@ -510,8 +517,8 @@ public class ClientList {
 														}
 													}
 													else {
-														JOptionPane.showMessageDialog(null, "Вы не можете заселить клиента в номер " 
-																+ Integer.toString(nextRoom) + ", потому что в нём на данный момент нет свободных мест!");
+														JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РјРѕР¶РµС‚Рµ Р·Р°СЃРµР»РёС‚СЊ РєР»РёРµРЅС‚Р° РІ РЅРѕРјРµСЂ " 
+																+ Integer.toString(nextRoom) + ", РїРѕС‚РѕРјСѓ С‡С‚Рѕ РІ РЅС‘Рј РЅР° РґР°РЅРЅС‹Р№ РјРѕРјРµРЅС‚ РЅРµС‚ СЃРІРѕР±РѕРґРЅС‹С… РјРµСЃС‚!");
 													}
 												}
 												else {
@@ -523,7 +530,7 @@ public class ClientList {
 												}
 											}
 										}
-										else { //если это первый клиент (без проверок)
+										else { //РµСЃР»Рё СЌС‚Рѕ РїРµСЂРІС‹Р№ РєР»РёРµРЅС‚ (Р±РµР· РїСЂРѕРІРµСЂРѕРє)
 											Iterator<Integer> listIterator = array.iterator();
 											while (listIterator.hasNext()) {
 												Integer nextRoom = listIterator.next();
@@ -540,7 +547,7 @@ public class ClientList {
 											cl.setMonth(month1);
 											cl.setYear(year1);
 											DataBase.em.persist(cl);
-											JOptionPane.showMessageDialog(null, "Готово! Чтобы увидеть изменения в таблице, нажмите на панели кнопку с папкой.");
+											JOptionPane.showMessageDialog(null, "Р“РѕС‚РѕРІРѕ! Р§С‚РѕР±С‹ СѓРІРёРґРµС‚СЊ РёР·РјРµРЅРµРЅРёСЏ РІ С‚Р°Р±Р»РёС†Рµ, РЅР°Р¶РјРёС‚Рµ РЅР° РїР°РЅРµР»Рё РєРЅРѕРїРєСѓ СЃ РїР°РїРєРѕР№.");
 											List<RoomClient> rclist = cl.getRoomNumbers();
 											for (RoomClient rc : rclist) {
 												DataBase.em.persist(rc);
@@ -556,44 +563,44 @@ public class ClientList {
 										}
 									}
 									else {
-										JOptionPane.showMessageDialog(null, "Вы не выбрали номер!");
+										JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РІС‹Р±СЂР°Р»Рё РЅРѕРјРµСЂ!");
 									}
 								}
 								else {
-									JOptionPane.showMessageDialog(null, "К сожалению, в таком возрасте заселение без сопровождения родителей недопустимо!");
+									JOptionPane.showMessageDialog(null, "Рљ СЃРѕР¶Р°Р»РµРЅРёСЋ, РІ С‚Р°РєРѕРј РІРѕР·СЂР°СЃС‚Рµ Р·Р°СЃРµР»РµРЅРёРµ Р±РµР· СЃРѕРїСЂРѕРІРѕР¶РґРµРЅРёСЏ СЂРѕРґРёС‚РµР»РµР№ РЅРµРґРѕРїСѓСЃС‚РёРјРѕ!");
 								}
 							}
 							else {
-								JOptionPane.showMessageDialog(null, "Человека не могут так звать!");
+								JOptionPane.showMessageDialog(null, "Р§РµР»РѕРІРµРєР° РЅРµ РјРѕРіСѓС‚ С‚Р°Рє Р·РІР°С‚СЊ!");
 							}
 							DataBase.em.getTransaction().commit();
 						}
 						else {
-							JOptionPane.showMessageDialog(null, "Числа должны быть положительными!");
+							JOptionPane.showMessageDialog(null, "Р§РёСЃР»Р° РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹РјРё!");
 						}
 					}
 					else {
-						JOptionPane.showMessageDialog(null, "Вы заполнили не все поля!");
+						JOptionPane.showMessageDialog(null, "Р’С‹ Р·Р°РїРѕР»РЅРёР»Рё РЅРµ РІСЃРµ РїРѕР»СЏ!");
 					}
 				}
 			}
 		} );
 		registration.setVisible(true);
 		if (added_rooms.getItemCount() == 0) {
-			JOptionPane.showMessageDialog(null, "Сначала добавьте хотя бы один гостиничный номер!");
+			JOptionPane.showMessageDialog(null, "РЎРЅР°С‡Р°Р»Р° РґРѕР±Р°РІСЊС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ РіРѕСЃС‚РёРЅРёС‡РЅС‹Р№ РЅРѕРјРµСЂ!");
 			registration.setVisible(false);
 		}
 	}
 	private void editor() {
-		// Создание окна
-		editing = new JFrame("Редактирование");
+		// РЎРѕР·РґР°РЅРёРµ РѕРєРЅР°
+		editing = new JFrame("Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ");
 		editing.setSize(500, 300);
 		editing.setLocation(600, 350);
 		editing.setLayout(new GridBagLayout());
-		//Обработка компонентов
-		selection1 = new JLabel("Выберите клиента и нажмите на кнопку: ");
-		select_new_room = new JLabel("Выберите номера для добавления: ");
-		select_room_todel = new JLabel("И/или выберите номера для удаления: ");
+		//РћР±СЂР°Р±РѕС‚РєР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+		selection1 = new JLabel("Р’С‹Р±РµСЂРёС‚Рµ РєР»РёРµРЅС‚Р° Рё РЅР°Р¶РјРёС‚Рµ РЅР° РєРЅРѕРїРєСѓ: ");
+		select_new_room = new JLabel("Р’С‹Р±РµСЂРёС‚Рµ РЅРѕРјРµСЂР° РґР»СЏ РґРѕР±Р°РІР»РµРЅРёСЏ: ");
+		select_room_todel = new JLabel("Р/РёР»Рё РІС‹Р±РµСЂРёС‚Рµ РЅРѕРјРµСЂР° РґР»СЏ СѓРґР°Р»РµРЅРёСЏ: ");
 		DataBase.em.getTransaction().begin();
 		TypedQuery<Client> q = DataBase.em.createQuery("select t from Client t", Client.class);
 		List<Client> clients = q.getResultList();
@@ -605,13 +612,13 @@ public class ClientList {
 			i = i + 1;
 		}
 		added_clients1 = new JComboBox<String>(added);
-		choice = new JButton("Выбрать");
-		new_room = new JComboBox<String>(new String[] {"Номер"});
-		room_todel = new JComboBox<String>(new String[] {"Номер"});
-		choice1 = new JButton("Добавить");
-		choice2 = new JButton("Удалить");
-		save = new JButton("Сохранить изменения");
-		//размещение
+		choice = new JButton("Р’С‹Р±СЂР°С‚СЊ");
+		new_room = new JComboBox<String>(new String[] {"РќРѕРјРµСЂ"});
+		room_todel = new JComboBox<String>(new String[] {"РќРѕРјРµСЂ"});
+		choice1 = new JButton("Р”РѕР±Р°РІРёС‚СЊ");
+		choice2 = new JButton("РЈРґР°Р»РёС‚СЊ");
+		save = new JButton("РЎРѕС…СЂР°РЅРёС‚СЊ РёР·РјРµРЅРµРЅРёСЏ");
+		//СЂР°Р·РјРµС‰РµРЅРёРµ
 		editing.add(selection1, new GridBagConstraints(0, 0, 1, 1, 1, 1, GridBagConstraints.NORTH,  
 				GridBagConstraints.HORIZONTAL, new Insets(2, 2, 2, 2), 0, 0));
 		editing.add(added_clients1, new GridBagConstraints(1, 0, 1, 1, 1, 1, GridBagConstraints.NORTH,  
@@ -640,9 +647,9 @@ public class ClientList {
 				array1.clear();
 				array2.clear();
 				room_todel.removeAllItems();
-				room_todel.addItem("Номер");
+				room_todel.addItem("РќРѕРјРµСЂ");
 				new_room.removeAllItems();
-				new_room.addItem("Номер");
+				new_room.addItem("РќРѕРјРµСЂ");
 				String cb = (String)added_clients1.getSelectedItem();
 				int ind_space = cb.indexOf(' ');
 				String id = cb.substring(0, ind_space);
@@ -667,12 +674,12 @@ public class ClientList {
 			public void actionPerformed (ActionEvent event) {
 				String cb = (String)new_room.getSelectedItem();
 				int ind = new_room.getSelectedIndex();
-				if (!cb.equals("Номер")) {
+				if (!cb.equals("ГЌГ®Г¬ГҐГ°")) {
 					array1.add(Integer.parseInt(cb));
 					new_room.removeItemAt(ind);
 				}
 				else {
-					JOptionPane.showMessageDialog(null, "Вы не выбрали номер! Сначала выберите.");
+					JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РІС‹Р±СЂР°Р»Рё РЅРѕРјРµСЂ! РЎРЅР°С‡Р°Р»Р° РІС‹Р±РµСЂРёС‚Рµ.");
 				}
 			}
 		} );
@@ -680,12 +687,12 @@ public class ClientList {
 			public void actionPerformed (ActionEvent event) {
 				String cb = (String)room_todel.getSelectedItem();
 				int ind = room_todel.getSelectedIndex();
-				if (!cb.equals("Номер")) {
+				if (!cb.equals("РќРѕРјРµСЂ")) {
 					array2.add(Integer.parseInt(cb));
 					room_todel.removeItemAt(ind);
 				}
 				else {
-					JOptionPane.showMessageDialog(null, "Вы не выбрали номер! Сначала выберите.");
+					JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РІС‹Р±СЂР°Р»Рё РЅРѕРјРµСЂ! РЎРЅР°С‡Р°Р»Р° РІС‹Р±РµСЂРёС‚Рµ.");
 				}
 			}
 		} );
@@ -694,12 +701,12 @@ public class ClientList {
 				if (selected_client != null) {
 					if (!(array1.isEmpty() && array2.isEmpty())) {
 						Client cl = DataBase.em.find(Client.class, selected_client.getID());
-						//если выбрали добавлять номера
+						//РµСЃР»Рё РІС‹Р±СЂР°Р»Рё РґРѕР±Р°РІР»СЏС‚СЊ РЅРѕРјРµСЂР°
 						if (!array1.isEmpty()) {
 							TypedQuery<Client> q = DataBase.em.createQuery("select t from Client t", Client.class);
 							List<Client> clients = q.getResultList();
 							clients.remove(selected_client);
-							if (!clients.isEmpty()) { //если в базе уже есть клиенты
+							if (!clients.isEmpty()) { //РµСЃР»Рё РІ Р±Р°Р·Рµ СѓР¶Рµ РµСЃС‚СЊ РєР»РёРµРЅС‚С‹
 								boolean inters = false;
 								Iterator<Integer> listIterator = array1.iterator();
 								while (listIterator.hasNext()) {
@@ -720,9 +727,9 @@ public class ClientList {
 									Room rm = DataBase.em.find(Room.class, nextRoom);
 									if (interscounter > 0) {
 										if (rm.getType().getCapacity() > interscounter) {
-											Object[] options = {"Да","Нет, отказываюсь"};
+											Object[] options = {"Р”Р°","РќРµС‚, РѕС‚РєР°Р·С‹РІР°СЋСЃСЊ"};
 											int n = JOptionPane.showOptionDialog(null, 
-											"В этом номере уже кто-то живёт/жил в то время. Вы уверены?", 
+											"Р’ СЌС‚РѕРј РЅРѕРјРµСЂРµ СѓР¶Рµ РєС‚Рѕ-С‚Рѕ Р¶РёРІС‘С‚/Р¶РёР» РІ С‚Рѕ РІСЂРµРјСЏ. Р’С‹ СѓРІРµСЂРµРЅС‹?", 
 											"confirmation", 
 											JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[1]);
 											if (n == 0) {
@@ -736,8 +743,8 @@ public class ClientList {
 											}
 										}
 										else {
-											JOptionPane.showMessageDialog(null, "Вы не можете заселить клиента в номер " 
-													+ Integer.toString(nextRoom) + ", потому что в нём на данный момент нет свободных мест!");
+											JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РјРѕР¶РµС‚Рµ Р·Р°СЃРµР»РёС‚СЊ РєР»РёРµРЅС‚Р° РІ РЅРѕРјРµСЂ " 
+													+ Integer.toString(nextRoom) + ", РїРѕС‚РѕРјСѓ С‡С‚Рѕ РІ РЅС‘Рј РЅР° РґР°РЅРЅС‹Р№ РјРѕРјРµРЅС‚ РЅРµС‚ СЃРІРѕР±РѕРґРЅС‹С… РјРµСЃС‚!");
 										}
 									}
 									else {
@@ -751,7 +758,7 @@ public class ClientList {
 									}
 								}
 							}
-							else { //если это единственный клиент (без проверок)
+							else { //РµСЃР»Рё СЌС‚Рѕ РµРґРёРЅСЃС‚РІРµРЅРЅС‹Р№ РєР»РёРµРЅС‚ (Р±РµР· РїСЂРѕРІРµСЂРѕРє)
 								Iterator<Integer> listIterator = array.iterator();
 								DataBase.em.getTransaction().begin();
 								while (listIterator.hasNext()) {
@@ -773,7 +780,7 @@ public class ClientList {
 								}
 							}
 						}
-						//если выбрали удалять номера
+						//РµСЃР»Рё РІС‹Р±СЂР°Р»Рё СѓРґР°Р»СЏС‚СЊ РЅРѕРјРµСЂР°
 						if (!array2.isEmpty()) {
 							DataBase.em.getTransaction().begin();
 							List<RoomClient> room_nums = cl.getRoomNumbers();
@@ -797,29 +804,29 @@ public class ClientList {
 						}
 					}
 					else {
-						JOptionPane.showMessageDialog(null, "Вы не выбрали ни одного номера!");
+						JOptionPane.showMessageDialog(null, "Р’С‹ РЅРµ РІС‹Р±СЂР°Р»Рё РЅРё РѕРґРЅРѕРіРѕ РЅРѕРјРµСЂР°!");
 					}
 					selected_client = null;
 				}
 				else {
-					JOptionPane.showMessageDialog(null, "Выберите клиента!");
+					JOptionPane.showMessageDialog(null, "Р’С‹Р±РµСЂРёС‚Рµ РєР»РёРµРЅС‚Р°!");
 				}
 			}
 		} );
 		editing.setVisible(true);
 		if (added_clients1.getItemCount() == 0) {
-			JOptionPane.showMessageDialog(null, "Сначала добавьте хотя бы одного клиента!");
+			JOptionPane.showMessageDialog(null, "РЎРЅР°С‡Р°Р»Р° РґРѕР±Р°РІСЊС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРЅРѕРіРѕ РєР»РёРµРЅС‚Р°!");
 			editing.setVisible(false);
 		}
 	}
 	private void remover() {
-		// Создание окна
-		remove = new JFrame("Удаление");
+		// РЎРѕР·РґР°РЅРёРµ РѕРєРЅР°
+		remove = new JFrame("РЈРґР°Р»РµРЅРёРµ");
 		remove.setSize(450, 150);
 		remove.setLocation(600, 350);
 		remove.setLayout(new GridBagLayout());
-		//Обработка компонентов
-		selection = new JLabel("Выберите клиента, которого желаете удалить: ");
+		//РћР±СЂР°Р±РѕС‚РєР° РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
+		selection = new JLabel("Р’С‹Р±РµСЂРёС‚Рµ РєР»РёРµРЅС‚Р°, РєРѕС‚РѕСЂРѕРіРѕ Р¶РµР»Р°РµС‚Рµ СѓРґР°Р»РёС‚СЊ: ");
 		TypedQuery<Client> q = DataBase.em.createQuery("select t from Client t", Client.class);
 		List<Client> clients = q.getResultList();
 		String[] added = new String[clients.size()];
@@ -829,9 +836,9 @@ public class ClientList {
 			i = i + 1;
 		}
 		added_clients = new JComboBox<String>(added);
-		delete_selected = new JButton("Удалить данные выбранного клиента");
-		delete_all = new JButton("Удалить всё");
-		//размещение
+		delete_selected = new JButton("РЈРґР°Р»РёС‚СЊ РґР°РЅРЅС‹Рµ РІС‹Р±СЂР°РЅРЅРѕРіРѕ РєР»РёРµРЅС‚Р°");
+		delete_all = new JButton("РЈРґР°Р»РёС‚СЊ РІСЃС‘");
+		//СЂР°Р·РјРµС‰РµРЅРёРµ
 		remove.add(selection, new GridBagConstraints(0, 0, 1, 1, 1, 1, GridBagConstraints.NORTH,  
 				GridBagConstraints.HORIZONTAL, new Insets(2, 2, 2, 2), 0, 0));
 		remove.add(added_clients, new GridBagConstraints(1, 0, 1, 1, 1, 1, GridBagConstraints.NORTH,  
@@ -852,14 +859,14 @@ public class ClientList {
 				DataBase.em.remove(cl);
 				DataBase.em.getTransaction().commit();
 				added_clients.removeItemAt(ind);
-				JOptionPane.showMessageDialog(null, "Готово! Чтобы увидеть изменения в таблице, нажмите на панели кнопку с папкой.");
+				JOptionPane.showMessageDialog(null, "Р“РѕС‚РѕРІРѕ! Р§С‚РѕР±С‹ СѓРІРёРґРµС‚СЊ РёР·РјРµРЅРµРЅРёСЏ РІ С‚Р°Р±Р»РёС†Рµ, РЅР°Р¶РјРёС‚Рµ РЅР° РїР°РЅРµР»Рё РєРЅРѕРїРєСѓ СЃ РїР°РїРєРѕР№.");
 			}
 		});
 		delete_all.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent ev) {
-				Object[] options = {"Да","Нет, отказываюсь"};
+				Object[] options = {"Р”Р°","РќРµС‚, РѕС‚РєР°Р·С‹РІР°СЋСЃСЊ"};
 				int n = JOptionPane.showOptionDialog(null, 
-				"Вы уверены, что хотите удалить всех клиентов?", 
+				"Р’С‹ СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ РІСЃРµС… РєР»РёРµРЅС‚РѕРІ?", 
 				"confirmation", 
 				JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[1]);
 				if (n == 0) {
@@ -875,7 +882,7 @@ public class ClientList {
 		});
 		remove.setVisible(true);
 		if (added_clients.getItemCount() == 0) {
-			JOptionPane.showMessageDialog(null, "Сначала добавьте хотя бы одного клиента!");
+			JOptionPane.showMessageDialog(null, "РЎРЅР°С‡Р°Р»Р° РґРѕР±Р°РІСЊС‚Рµ С…РѕС‚СЏ Р±С‹ РѕРґРЅРѕРіРѕ РєР»РёРµРЅС‚Р°!");
 			remove.setVisible(false);
 		}
 	}
@@ -893,16 +900,16 @@ public class ClientList {
 	private boolean checkDate(int day, int month, int year) {
 		boolean flag = true;
 		if (day > 29 && month == 2 && year == 2020) {
-			JOptionPane.showMessageDialog(null, "В феврале этого года нет такого дня!");
+			JOptionPane.showMessageDialog(null, "Р’ С„РµРІСЂР°Р»Рµ СЌС‚РѕРіРѕ РіРѕРґР° РЅРµС‚ С‚Р°РєРѕРіРѕ РґРЅСЏ!");
 			flag = false;
 		}
 		else if (day > 28 && month == 2 && year == 2020) {
-			JOptionPane.showMessageDialog(null, "В феврале этого года нет такого дня!");
+			JOptionPane.showMessageDialog(null, "Р’ С„РµРІСЂР°Р»Рµ СЌС‚РѕРіРѕ РіРѕРґР° РЅРµС‚ С‚Р°РєРѕРіРѕ РґРЅСЏ!");
 			flag = false;
 		}
 		else {
 			if (day == 31 && (month == 4 || month == 6 || month == 9 || month == 11)) {
-				JOptionPane.showMessageDialog(null, "В этом месяце нет такого дня!");
+				JOptionPane.showMessageDialog(null, "Р’ СЌС‚РѕРј РјРµСЃСЏС†Рµ РЅРµС‚ С‚Р°РєРѕРіРѕ РґРЅСЏ!");
 				flag = false;
 			}
 		}
