@@ -1,7 +1,7 @@
 import org.junit.Test;
 import org.junit.After;
 import org.junit.AfterClass;
-import org.junit.Assert; // Подключаем методы Assert
+import org.junit.Assert; // РџРѕРґРєР»СЋС‡Р°РµРј РјРµС‚РѕРґС‹ Assert
 import org.junit.Before;
 import org.junit.BeforeClass;
 
@@ -26,50 +26,28 @@ public class ClientListTest {
 	   Assert.assertFalse(ClientList.isAlpha("7hour"));
 	}
 	
-	@Test(expected = RuntimeException.class) // Проверяем на появление исключения
+	@Test(expected = RuntimeException.class) // РџСЂРѕРІРµСЂСЏРµРј РЅР° РїРѕСЏРІР»РµРЅРёРµ РёСЃРєР»СЋС‡РµРЅРёСЏ
 	public void testException() {
-		throw new RuntimeException("Ошибка");
+		throw new RuntimeException("РћС€РёР±РєР°");
 	}
 	
-	@BeforeClass // Фиксируем начало тестирования
+	@BeforeClass // Р¤РёРєСЃРёСЂСѓРµРј РЅР°С‡Р°Р»Рѕ С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ
 	public static void allTestsStarted() {
-		System.out.println("Начало тестирования");
+		System.out.println("РќР°С‡Р°Р»Рѕ С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ");
 	}
 	
-	@AfterClass // Фиксируем конец тестирования
+	@AfterClass // Р¤РёРєСЃРёСЂСѓРµРј РєРѕРЅРµС† С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ
 	public static void allTestsFinished() {
-		System.out.println("Конец тестирования");
+		System.out.println("РљРѕРЅРµС† С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ");
 	}
 	
-	@Before // Фиксируем запуск теста
+	@Before // Р¤РёРєСЃРёСЂСѓРµРј Р·Р°РїСѓСЃРє С‚РµСЃС‚Р°
 	public void testStarted() {
-		System.out.println("Запуск теста");
+		System.out.println("Р—Р°РїСѓСЃРє С‚РµСЃС‚Р°");
 	}
 
-	@After // Фиксируем завершение теста
+	@After // Р¤РёРєСЃРёСЂСѓРµРј Р·Р°РІРµСЂС€РµРЅРёРµ С‚РµСЃС‚Р°
 	public void testFinished() {
-		System.out.println("Завершение теста");
+		System.out.println("Р—Р°РІРµСЂС€РµРЅРёРµ С‚РµСЃС‚Р°");
 	}
-	
-	/*private int checkValue (String str) throws NotNumericInput {
-		int value = -1;
-		try { 
-			value = Integer.parseInt(str);
-		} 
-		catch (NumberFormatException e) { 
-			value = -1; 
-		}
-		if (value == -1) throw new NotNumericInput();
-		return value;
-	}
-	private boolean isAlpha(String str) {
-	    char[] chars = str.toCharArray();
-	    for (char c : chars) {
-	        if(!Character.isLetter(c)) {
-	            return false;
-	        }
-	    }
-	    return true;
-	}
-	*/
 }
