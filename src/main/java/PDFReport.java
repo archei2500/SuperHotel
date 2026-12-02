@@ -12,7 +12,7 @@ import com.itextpdf.layout.element.Table;
 public class PDFReport {
 	public void main(DefaultTableModel model, String str) throws FileNotFoundException {
 		// Creating a PdfWriter 
-		String dest = "D:/���������/��� 4 ���/report.pdf";
+		String dest = "D:/документы/ООП 4 сем/report.pdf"; // этот код несовершенен, его нужно заменять на относительные пути/просто учебный пример кода
 		PdfWriter writer = new PdfWriter(dest);
 		// Creating a PdfDocument  
 		PdfDocument pdfDoc = new PdfDocument(writer);
