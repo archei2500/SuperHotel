@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.event.*;
 
 public class DataBase {
-	//установление связи с БД
+	//СѓСЃС‚Р°РЅРѕРІРєР° СЃРІСЏР·Рё СЃ Р‘Р”
 	public static EntityManagerFactory emf = Persistence.createEntityManagerFactory("test_persistence");
 	public static EntityManager em = emf.createEntityManager();
 	
@@ -19,58 +19,58 @@ public class DataBase {
 	private JPanel report;
 	
 	public void show() {
-		// Создание окна
-		dataBase = new JFrame("База данных гостиницы");
+		// РЎРѕР·РґР°РЅРёРµ РѕРєРЅР°
+		dataBase = new JFrame("Р‘Р°Р·Р° РґР°РЅРЅС‹С… РіРѕСЃС‚РёРЅРёС†С‹");
 		dataBase.setSize(700, 400);
 		dataBase.setLocation(550, 300);
 		dataBase.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		
-		//Создание страницы с номерами
+		//РЎРѕР·РґР°РЅРёРµ СЃС‚СЂР°РЅРёС†С‹ СЃ РЅРѕРјРµСЂР°РјРё
 		roomList = new JPanel();
 		RoomList page1 = new RoomList();
 		page1.create(roomList);
 		
-		//Создание страницы с клиентами
+		//РЎРѕР·РґР°РЅРёРµ СЃС‚СЂР°РЅРёС†С‹ СЃ РєР»РёРµРЅС‚Р°РјРё
 		clientList = new JPanel();
 		ClientList page2 = new ClientList();
 		page2.create(clientList);
 		
-		// Создание страницы с прейскурантом цен
+		// РЎРѕР·РґР°РЅРёРµ СЃС‚СЂР°РЅРёС†С‹ СЃ РїСЂРµР№СЃРєСѓСЂР°РЅС‚РѕРј С†РµРЅ
 		priceList = new JPanel();
 		PriceList page3 = new PriceList();
 		page3.create(priceList, dataBase);
 		
-		//Создание страницы с работниками
+		//РЎРѕР·РґР°РЅРёРµ СЃС‚СЂР°РЅРёС†С‹ СЃ СЂР°Р±РѕС‚РЅРёРєР°РјРё
 		workerList = new JPanel();
 		WorkerList page4 = new WorkerList();
 		page4.create(workerList);
 		
-		//Создание страницы с должностями
+		//РЎРѕР·РґР°РЅРёРµ СЃС‚СЂР°РЅРёС†С‹ СЃ РґРѕР»Р¶РЅРѕСЃС‚СЏРјРё
 		positionList = new JPanel();
 		PositionList page5 = new PositionList();
 		page5.create(positionList);
 		
-		//Создание конструктора отчётов
+		//РЎРѕР·РґР°РЅРёРµ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР° РѕС‚С‡С‘С‚РѕРІ
 		report = new JPanel();
 		ReportMaker page6 = new ReportMaker();
 		page6.create(report);
 		
-		//Создание контейнера
+		//РЎРѕР·РґР°РЅРёРµ РєРѕРЅС‚РµР№РЅРµСЂР°
 		tabs = new JTabbedPane();
 		tabs.setBounds(40,20,300,300);
-	    tabs.add("Номера", roomList);
-	    tabs.add("Клиенты", clientList);
-	    tabs.add("Прейскурант цен", priceList);
-	    tabs.add("Служащие", workerList);
-	    tabs.add("Должности", positionList);
-	    tabs.add("Конструктор отчётов", report);
+	    tabs.add("РќРѕРјРµСЂР°", roomList);
+	    tabs.add("РљР»РёРµРЅС‚С‹", clientList);
+	    tabs.add("РџСЂРµР№СЃРєСѓСЂР°РЅС‚ С†РµРЅ", priceList);
+	    tabs.add("РЎР»СѓР¶Р°С‰РёРµ", workerList);
+	    tabs.add("Р”РѕР»Р¶РЅРѕСЃС‚Рё", positionList);
+	    tabs.add("РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РѕС‚С‡С‘С‚РѕРІ", report);
 	    dataBase.add(tabs);
 	    
 	    dataBase.addWindowListener(new WindowListener() {
 			public void windowClosing(WindowEvent event)
 			{
-				Object[] variants = {"Да", "Нет"};
-				int n = JOptionPane.showOptionDialog(event.getWindow(), "Вы точно уверены, что хотите закрыть окно?", "confirmation", 
+				Object[] variants = {"Р”Р°", "РќРµС‚"};
+				int n = JOptionPane.showOptionDialog(event.getWindow(), "Р’С‹ С‚РѕС‡РЅРѕ СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ С…РѕС‚РёС‚Рµ Р·Р°РєСЂС‹С‚СЊ РѕРєРЅРѕ?", "confirmation", 
 						JOptionPane.YES_OPTION, JOptionPane.QUESTION_MESSAGE, null, variants, variants[0]);
 				if (n == 0) {
 					event.getWindow().setVisible(false);
@@ -91,7 +91,7 @@ public class DataBase {
 	    dataBase.setVisible(true);
 	}
 	public static void main(String[] args) {
-		// Создание и отображение экранной формы
+		// РЎРѕР·РґР°РЅРёРµ Рё РѕС‚РѕР±СЂР°Р¶РµРЅРёРµ СЌРєСЂР°РЅРЅРѕР№ С„РѕСЂРјС‹
 		new DataBase().show();
 	}
 }
